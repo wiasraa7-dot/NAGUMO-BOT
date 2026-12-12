@@ -1,7 +1,7 @@
 {
   "name": "cheon-bot",
   "version": "2.0.0",
-  "description": "CHEON BOT - by LOYD",
+  "description": "𝐂𝐇𝐄𝐎𝐍 𝐁𝐎𝐓 - by 𝐋𝐎𝐘𝐃",
   "main": "index.js",
   "type": "module",
   "directories": {
@@ -18,7 +18,7 @@
   "dependencies": {
     "@hapi/boom": "^10.0.1",
     "@vitalets/google-translate-api": "^9.2.1",
-    "@whiskeysockets/baileys": "github:Loydsumer/baileys-speed",
+    "@whiskeysockets/baileys": "^6.7.18",
     "aki-api": "^5.0.0",
     "akinator-api": "*",
     "archiver": "^7.0.1",
