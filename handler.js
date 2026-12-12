@@ -60,6 +60,7 @@ export async function handler(chatUpdate) {
     if (global.db.data == null) await global.loadDatabase()
 
     try {
+        const rawM = m
         try {
             m = smsg(this, m) || m
         } catch (e) {
@@ -68,6 +69,18 @@ export async function handler(chatUpdate) {
         }
 
         if (!m) return
+
+        // إصلاح: بعض إصدارات المكتبة ترسل الرسالة بدون remoteJid — نجيبه من أي حقل بديل
+        try {
+            const rk = rawM?.key || {}
+            if (!m.chat) {
+                console.log('[RAWKEY]', JSON.stringify(rk), '| fields:', Object.keys(rawM || {}).join(','))
+                const alt = rk.remoteJid || rk.remoteJidAlt || rk.senderPn || rk.participantAlt || rk.participantPn ||
+                    rawM?.chat || rawM?.from || rawM?.remoteJid || rk.participant || rawM?.participant || ''
+                if (m.key && alt) m.key.remoteJid = alt
+            }
+            if (!m.chat) return
+        } catch (e) { console.error('[FIXJID]', e.message) }
         m.exp = 0
 
         try {
